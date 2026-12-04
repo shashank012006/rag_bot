@@ -10,35 +10,16 @@ def extract_pages(pdf_path):
   return pages_data
 
 
-def chunk_page_data(pages_data, chunk_size=500, overlap=50):
+def chunk_page_data(pages_data, chunk_size=100, overlap=20):
   chunks = []
+  step = chunk_size - overlap
+
   for item in pages_data:
-    page_num = item["page"]
-    text = " ".join(item["text"].split())
-    text_len = len(text)
-    start = 0
-
-    while start < text_len:
-      end = start + chunk_size
-      if end < text_len:
-        last_space = text.rfind(" ", start, end)
-
-        if last_space != -1 and last_space > start:
-          end = last_space
-
-      chunk_text = text[start:end].strip()
+    words = item["text"].split()
+    for i in range(0, len(words), step):
+      chunk_text = " ".join(words[i : i + chunk_size])
       if chunk_text:
-        chunks.append({"page": page_num, "text": chunk_text})
-
-      if end >= text_len:
-        break
-
-      next_start = max(start + 1, end - overlap)
-      next_space = text.find(" ", next_start, end)
-      if next_space != -1:
-        start = next_space + 1
-      else:
-        start = next_start
+        chunks.append({"page": item["page"], "text": chunk_text})
 
   return chunks
 
@@ -46,7 +27,7 @@ def chunk_page_data(pages_data, chunk_size=500, overlap=50):
 pages = extract_pages(
     "/Users/shashankv/Downloads/rag_bot/ML-II Module 5 Notes.pdf"
 )
-chunks = chunk_page_data(pages, chunk_size=500, overlap=50)
+chunks = chunk_page_data(pages, chunk_size=100, overlap=20)
 
 print(f"Total chunks: {len(chunks)}")
 print(chunks[:2])
