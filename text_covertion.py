@@ -10,7 +10,7 @@ def extract_pages(pdf_path):
   return pages_data
 
 
-def chunk_page_data(pages_data, chunk_size=100, overlap=20):
+def chunk_page_data(pages_data, chunk_size=500, overlap=50):
   chunks = []
   step = chunk_size - overlap
 
@@ -27,7 +27,7 @@ def chunk_page_data(pages_data, chunk_size=100, overlap=20):
 pages = extract_pages(
     "/Users/shashankv/Downloads/rag_bot/ML-II Module 5 Notes.pdf"
 )
-chunks = chunk_page_data(pages, chunk_size=100, overlap=20)
+chunks = chunk_page_data(pages, chunk_size=500, overlap=50)
 
 print(f"Total chunks: {len(chunks)}")
 print(chunks[:2])
