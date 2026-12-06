@@ -37,5 +37,5 @@ while True:
       model="gemini-2.5-flash", contents=prompt
   )
 
-  print("\n🤖 Gemini Answer:")
+  print("\nGemini Answer:")
   print(response.text)
